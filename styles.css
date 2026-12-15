@@ -711,6 +711,18 @@ h1, h2, h3 {
 }
 
 .form-status.visible { display: block; }
+.form-status.error { color: #f2b8a8; }
+
+/* Spam trap: hidden from people, filled in by bots. */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
 
 /* ---------- Placeholder page ---------- */
 .placeholder-section {
