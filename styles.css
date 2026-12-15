@@ -156,26 +156,19 @@ input, textarea, select, button { font-family: inherit; }
 }
 .btn-solid-navy:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
 
-/* .btn-solid-gold / .btn-outline-gold / .btn-outline-gold-on-navy are the old
-   class names still used in page markup. They now render in the new palette;
-   the page issues (#20–#23) switch the markup to the green/navy names. */
-.btn-solid-green,
-.btn-solid-gold {
+.btn-solid-green {
   background: var(--green);
   color: var(--white);
   border-color: var(--green);
 }
-.btn-solid-green:hover,
-.btn-solid-gold:hover { background: var(--green-deep); border-color: var(--green-deep); }
+.btn-solid-green:hover { background: var(--green-deep); border-color: var(--green-deep); }
 
-.btn-outline-green,
-.btn-outline-gold {
+.btn-outline-green {
   background: var(--white);
   border-color: var(--green);
   color: var(--navy);
 }
-.btn-outline-green:hover,
-.btn-outline-gold:hover { background: var(--green); color: var(--white); }
+.btn-outline-green:hover { background: var(--green); color: var(--white); }
 
 .btn-outline-navy {
   background: transparent;
@@ -184,14 +177,12 @@ input, textarea, select, button { font-family: inherit; }
 }
 .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
 
-.btn-outline-on-navy,
-.btn-outline-gold-on-navy {
+.btn-outline-on-navy {
   background: transparent;
   border-color: var(--green);
   color: var(--white);
 }
-.btn-outline-on-navy:hover,
-.btn-outline-gold-on-navy:hover { background: var(--green); }
+.btn-outline-on-navy:hover { background: var(--green); }
 
 .btn-outline-white {
   background: transparent;
@@ -665,58 +656,89 @@ input, textarea, select, button { font-family: inherit; }
 }
 
 /* ---------- Contact page ---------- */
-.contact-section {
-  background: var(--navy);
-  padding: 72px 0 88px;
-}
-
-.contact-header { text-align: center; margin-bottom: 40px; }
-
-.contact-header h1 {
-  color: var(--white);
-  font-size: 2.6rem;
-}
-
-.contact-header .underline {
-  width: 70px;
-  height: 2px;
-  background: var(--green);
-  margin: 20px auto 24px;
-}
-
-.contact-header .tagline {
-  font-family: var(--font-body);
-  color: var(--white);
-  font-weight: 600;
+/* Title band tagline (sits where other pages have intro text) */
+.page-hero .page-hero-tagline {
+  font-family: var(--font-heading);
   font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  margin: 0 0 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white);
 }
 
-.contact-header p.desc {
+/* Mist section with two cards side by side: navy info card, white form card */
+.contact-section {
+  background: var(--mist);
+  padding: 64px 0 80px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 28px;
+  align-items: start;
+  max-width: 1040px;
+}
+
+.contact-card {
+  border-radius: 6px;
+  padding: 40px;
+}
+
+.contact-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+/* Left: navy "Let's Talk" card */
+.contact-info {
+  background: var(--navy);
   color: var(--text-on-navy);
-  max-width: 620px;
-  margin: 0 auto;
+}
+.contact-info h2 { color: var(--white); }
+.contact-info p { margin: 0; }
+.contact-info .accent-line { margin: 24px 0 28px; width: 48px; }
+
+.contact-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+  color: var(--green); /* icons use currentColor */
+}
+.contact-facts li:last-child { margin-bottom: 0; }
+.contact-facts svg { flex-shrink: 0; margin-top: 2px; }
+
+.fact-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.fact-value {
+  display: block;
+  color: var(--text-on-navy);
 }
 
-.contact-form {
-  max-width: 640px;
-  margin: 0 auto;
-  padding-top: 32px;
-  border-top: 1px solid var(--line-on-navy);
+/* Right: white "Send a Message" card */
+.contact-form-card {
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(11,33,69,0.06);
 }
 
-.form-group { margin-bottom: 24px; }
+.form-group { margin-bottom: 20px; }
 
 .form-group label {
   display: block;
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--white);
-  margin-bottom: 10px;
+  color: var(--navy);
+  margin-bottom: 8px;
 }
 
 .form-group label .req { color: var(--green); margin-left: 2px; }
@@ -726,38 +748,45 @@ input, textarea, select, button { font-family: inherit; }
 .form-group input[type="email"],
 .form-group textarea {
   width: 100%;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.25);
+  background: var(--white);
+  border: 1px solid #cfd6e0;
   border-radius: 3px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  color: var(--white);
+  color: var(--slate);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(111,145,80,0.18);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #8a93b0;
+  color: #8a94a6;
 }
 
 .form-group textarea { min-height: 130px; resize: vertical; }
 
 .contact-method-label {
-  text-align: center;
   font-family: var(--font-heading);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--white);
-  margin-bottom: 14px;
+  color: var(--navy);
+  margin-bottom: 10px;
 }
 
 .contact-method-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .method-btn {
@@ -765,42 +794,43 @@ input, textarea, select, button { font-family: inherit; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 15px;
+  padding: 12px;
   border-radius: 3px;
   border: 1px solid var(--green);
-  background: transparent;
-  color: var(--white);
+  background: var(--white);
+  color: var(--navy);
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.2s ease;
 }
+.method-btn:hover { background: var(--mist); }
 
 .method-btn.active {
   background: var(--green);
   border-color: var(--green);
+  color: var(--white);
 }
 
 .contact-method-hint {
   font-size: 0.85rem;
-  color: var(--text-on-navy);
-  margin: 0 0 16px;
+  color: var(--slate);
+  margin: 0;
 }
 
 .form-status {
-  margin-top: 18px;
+  margin-top: 16px;
   text-align: center;
-  color: var(--white);
+  color: var(--green-deep);
   font-size: 0.9rem;
   font-weight: 600;
   display: none;
 }
 
 .form-status.visible { display: block; }
-
 /* ---------- Meet the Appraisers ---------- */
 .appraisers-section { padding: 72px 0 80px; }
 .appraisers-section .container { max-width: 1040px; }
@@ -928,8 +958,9 @@ input, textarea, select, button { font-family: inherit; }
   .where-title::before,
   .where-title::after { width: 28px; }
   .page-hero h1 { font-size: 2rem; }
-  .contact-header h1 { font-size: 2rem; }
-  .contact-method-toggle { grid-template-columns: 1fr; }
+  /* Contact: cards stack, info card first */
+  .contact-section { padding: 40px 0 56px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 20px; }
 
   /* Footer stacks and centres */
   .footer-cta { padding: 56px 0 44px; }
@@ -953,6 +984,7 @@ input, textarea, select, button { font-family: inherit; }
   .section-title { gap: 14px; }
   .section-title h2 { font-size: 1.3rem; white-space: normal; }
   .section-title .line { width: 28px; flex-shrink: 0; }
+  .contact-card { padding: 28px 22px; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { width: 100%; }
 }
