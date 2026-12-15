@@ -801,19 +801,53 @@ input, textarea, select, button { font-family: inherit; }
 
 .form-status.visible { display: block; }
 
-/* ---------- Placeholder page ---------- */
-.placeholder-section {
-  padding: 100px 0;
-  text-align: center;
+/* ---------- Meet the Appraisers ---------- */
+.appraisers-section { padding: 72px 0 80px; }
+.appraisers-section .container { max-width: 1040px; }
+
+/* Photo column is exactly 300px; ~44px gap to the bio. Chase: photo left.
+   Emma (.appraiser-reverse): photo right. Tops of photo and name line up. */
+.appraiser {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  column-gap: 44px;
+  align-items: start;
 }
-.placeholder-section h1 {
-  font-size: 2.6rem;
-  margin-bottom: 20px;
+.appraiser-reverse { grid-template-columns: 1fr 300px; }
+.appraiser-reverse .appraiser-photo { grid-column: 2; grid-row: 1; }
+.appraiser-reverse .appraiser-bio { grid-column: 1; grid-row: 1; }
+
+/* Both photos exactly 300x400 (3:4), filled without stretching. */
+.appraiser-photo {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 6px;
 }
-.placeholder-section p {
-  max-width: 520px;
-  margin: 0 auto;
-  font-size: 1rem;
+.photo-chase { object-position: center bottom; } /* crop top only: certificate stays in */
+.photo-emma { object-position: center top; }     /* crop bottom only: face and hair stay in */
+
+.appraiser-bio h2 {
+  font-size: 1.6rem;
+  line-height: 1; /* so the top of the name sits level with the photo top */
+}
+
+.appraiser-role {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+  margin: 12px 0 22px;
+}
+
+.appraiser-bio p:not(.appraiser-role) { margin: 0 0 16px; }
+
+.appraiser-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 56px 0;
 }
 
 /* ---------- Responsive ---------- */
@@ -842,6 +876,23 @@ input, textarea, select, button { font-family: inherit; }
 }
 
 @media (max-width: 768px) {
+  /* Appraisers: photo above bio, centred, up to 300px wide, still 3:4. */
+  .appraisers-section { padding: 48px 0 56px; }
+  .appraiser,
+  .appraiser-reverse { grid-template-columns: 1fr; row-gap: 28px; }
+  .appraiser-reverse .appraiser-photo,
+  .appraiser-reverse .appraiser-bio { grid-column: 1; grid-row: auto; }
+  .appraiser-photo {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    justify-self: center;
+  }
+  .appraiser-bio h2,
+  .appraiser-role { text-align: center; }
+  .appraiser-divider { margin: 40px 0; }
+
   /* Header: logo left, menu button right; navs stack under it when open. */
   .site-header .container {
     display: flex;
