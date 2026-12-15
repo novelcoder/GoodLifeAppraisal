@@ -879,7 +879,7 @@ input, textarea, select, button { font-family: inherit; }
   object-fit: cover;
   border-radius: 6px;
 }
-.photo-chase { object-position: center bottom; } /* crop top only: certificate stays in */
+.photo-chase { object-position: center; }        /* photo is already 3:4, so nothing is cropped */
 .photo-emma { object-position: center top; }     /* crop bottom only: face and hair stay in */
 
 .appraiser-bio h2 {
