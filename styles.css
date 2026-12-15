@@ -367,13 +367,6 @@ input, textarea, select, button { font-family: inherit; }
   color: var(--navy);
 }
 
-/* Shared by .wwd-col (Services): each column stays a true 50%, but its
-   content block shrinks to fit and is centered, so short content splits its
-   slack evenly on both sides instead of trailing off to the right. */
-.col-inner {
-  width: fit-content;
-  margin-inline: auto;
-}
 
 /* ---------- Where We Appraise (home) ---------- */
 .where-section {
@@ -411,7 +404,7 @@ input, textarea, select, button { font-family: inherit; }
   font-size: 1rem;
   margin: 0;
 }
-/* ---------- Page hero band (Services / generic) ---------- */
+/* ---------- Page title band (Services, About, Contact) ---------- */
 .page-hero {
   background-color: var(--mist);
   padding: 72px 0;
@@ -430,9 +423,11 @@ input, textarea, select, button { font-family: inherit; }
 
 .page-hero.navy {
   background: var(--navy);
+  padding: 72px 0 52px;
 }
 .page-hero.navy h1 { color: var(--white); }
 .page-hero.navy p { color: var(--text-on-navy); }
+.page-hero .tassel-divider { margin-top: 28px; margin-bottom: 0; }
 
 /* ---------- Section heading with lines either side ---------- */
 .section-title {
@@ -451,7 +446,8 @@ input, textarea, select, button { font-family: inherit; }
 .section-title.on-navy h2 { color: var(--white); }
 
 /* ---------- What We Appraise grid ---------- */
-.appraise-section { padding: 80px 0; }
+.appraise-section { background: var(--white); padding: 52px 0 64px; }
+.appraise-section .section-title { margin-bottom: 36px; }
 
 .appraise-grid {
   display: grid;
@@ -463,10 +459,11 @@ input, textarea, select, button { font-family: inherit; }
   text-align: center;
   padding: 0 12px;
   border-left: 1px solid var(--line);
+  color: var(--green); /* icons use currentColor */
 }
 .appraise-card:first-child { border-left: none; }
 
-.appraise-card svg { margin-bottom: 18px; }
+.appraise-card svg { margin: 0 auto 18px; }
 
 .appraise-card h3 {
   font-size: 1.05rem;
@@ -480,70 +477,65 @@ input, textarea, select, button { font-family: inherit; }
 }
 
 /* ---------- What We Do ---------- */
-.what-we-do { background: var(--mist); padding: 80px 0; }
+/* Kept compact so the whole section fits on one laptop screen. */
+.what-we-do { background: var(--mist); padding: 48px 0 52px; }
+.what-we-do .section-title { margin-bottom: 12px; }
 
 .what-we-do > .container > p.intro {
   text-align: center;
   max-width: 600px;
-  margin: 0 auto 48px;
+  margin: 0 auto 24px;
 }
 
 .wwd-grid {
   display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 48px;
-}
-.wwd-grid .divider-col { background: var(--line); }
-
-.wwd-col h3 {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 1.15rem;
-  margin-bottom: 10px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 880px;
+  margin: 0 auto;
 }
 
-.wwd-col .icon-circle {
-  width: 52px;
-  height: 52px;
+/* White card, everything centred: icon, title, then one service per line */
+.wwd-card {
+  background: var(--white);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(11,33,69,0.06);
+  padding: 26px 32px 18px;
+  text-align: center;
+}
+
+.wwd-card .icon-circle {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 12px;
   border-radius: 50%;
   border: 1px solid var(--green);
+  color: var(--green);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
-.wwd-col ul {
-  margin-left: 68px;
+.wwd-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
 }
 
-.wwd-col ul li {
-  position: relative;
-  padding-left: 20px;
-  margin-bottom: 10px;
+.service-list li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
   color: var(--slate);
-}
-.wwd-col ul li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--green);
 }
 
 /* ---------- Good Life Standard ---------- */
 .standard-section {
-  background: var(--navy);
-  padding: 72px 0;
+  background: var(--white);
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
 }
 
 .standard-section .section-sub {
   text-align: center;
-  color: var(--text-on-navy);
   max-width: 640px;
   margin: -24px auto 48px;
 }
@@ -556,15 +548,16 @@ input, textarea, select, button { font-family: inherit; }
 
 .standard-card {
   text-align: center;
-  border-left: 1px solid var(--line-on-navy);
+  border-left: 1px solid var(--line);
   padding: 0 10px;
+  color: var(--green); /* icons use currentColor */
 }
 .standard-card:first-child { border-left: none; }
 
-.standard-card svg { margin-bottom: 16px; }
+.standard-card svg { margin: 0 auto 16px; }
 
 .standard-card h4 {
-  color: var(--white);
+  color: var(--navy);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -572,38 +565,10 @@ input, textarea, select, button { font-family: inherit; }
 }
 
 .standard-card p {
-  color: var(--text-on-navy);
+  color: var(--slate);
   font-size: 0.85rem;
   margin: 0;
 }
-
-/* ---------- Where We Appraise (map) ---------- */
-.map-section { padding: 64px 0; }
-
-.map-section .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  text-align: center;
-}
-
-.map-copy h3 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-}
-
-.map-copy .loc {
-  color: var(--green-deep);
-  font-weight: 600;
-  margin: 0 0 6px;
-}
-
 /* ---------- Footer ---------- */
 /* One navy block: optional "Have a property question?" call to action
    (all pages except Contact), then a faint divider and the slim link bar. */
@@ -871,10 +836,7 @@ input, textarea, select, button { font-family: inherit; }
   .valuation-item:nth-child(odd) { border-left: none; }
   .appraise-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .appraise-card { border-left: none; }
-  .wwd-grid { grid-template-columns: 1fr; }
-  .wwd-grid .divider-col { display: none; }
-  /* Single column now: let content go flush-left instead of centering. */
-  .col-inner { width: auto; }
+  .wwd-grid { grid-template-columns: 1fr; max-width: 480px; }
   .standard-grid { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
   .standard-card { border-left: none; }
 }
@@ -936,6 +898,10 @@ input, textarea, select, button { font-family: inherit; }
   .container { padding: 0 20px; }
   .appraise-grid { grid-template-columns: 1fr; }
   .standard-grid { grid-template-columns: 1fr; }
+  /* Section headings: let long titles wrap and keep short side lines. */
+  .section-title { gap: 14px; }
+  .section-title h2 { font-size: 1.3rem; white-space: normal; }
+  .section-title .line { width: 28px; flex-shrink: 0; }
   .hero-actions { flex-direction: column; }
   .hero-actions .btn { width: 100%; }
 }
