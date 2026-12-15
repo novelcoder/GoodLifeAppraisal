@@ -1,0 +1,10 @@
+{
+  "name": "goodlife-contact-form",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Appwrite function behind the Good Life Appraisal contact form: saves each message and emails it to info@ through Emma's Google Apps Script.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

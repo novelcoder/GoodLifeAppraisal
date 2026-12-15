@@ -831,6 +831,19 @@ input, textarea, select, button { font-family: inherit; }
 }
 
 .form-status.visible { display: block; }
+.form-status.error { color: #a3392b; }
+
+/* Spam trap: hidden from people, filled in by bots. */
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+
 /* ---------- Meet the Appraisers ---------- */
 .appraisers-section { padding: 72px 0 80px; }
 .appraisers-section .container { max-width: 1040px; }
