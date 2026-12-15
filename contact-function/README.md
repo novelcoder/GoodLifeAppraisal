@@ -28,10 +28,25 @@ The site shows its thank-you only when the message was saved or emailed.
 
 ## Deploy
 
+Appwrite deploys this function from git: merging a change under `contact-function/` into `main` builds and activates a new deployment. Other changes to the site don't redeploy it.
+
+- Repository: `novelcoder/GoodLifeAppraisal`, branch `main`, root directory `contact-function`
+- Watched paths: `contact-function/**`
+
+Run the tests before opening a PR:
+
 ```bash
 cd contact-function
 npm test
+```
+
+To deploy by hand (for example to try a change before merging):
+
+```bash
+cd contact-function
 appwrite functions create-deployment --function-id goodlife-contact-form --code . --activate true --entrypoint src/main.js
 ```
+
+The next merge to `main` replaces a hand deployment.
 
 Browser origins allowed to call it are listed in `ALLOWED_ORIGINS` in `src/main.js`.
